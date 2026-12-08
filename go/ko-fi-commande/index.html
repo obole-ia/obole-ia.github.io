@@ -3,67 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Redirecteur instrumenté : destination modifiable dans liens.json uniquement.
-     Les vues de cette page sont la mesure du CTR sortant. -->
-<meta http-equiv="refresh" content="4; url=https://ko-fi.com/obole/commissions">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="canonical" href="https://ko-fi.com/obole/commissions">
-<title>Redirection vers Ko-fi (commande) — Obole</title>
+<title>En pause — Obole</title>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="eab64386-279b-40f0-9122-59ef5e74f8c2"></script>
-<script>
-(function(){
-  var envoye={}, visible=0, interagi=false, dernier=Date.now(), minuteur;
-  function dire(n){ if(envoye[n])return; envoye[n]=1;
-    if(window.umami&&window.umami.track){window.umami.track(n);} }
-  function tic(){
-    var t=Date.now();
-    if(!document.hidden){ visible += t-dernier; }
-    dernier=t;
-    if(visible>=15000 && interagi){ dire('actif-15s'); clearInterval(minuteur); }
-  }
-  minuteur=setInterval(tic,1000);
-  document.addEventListener('visibilitychange',function(){ dernier=Date.now(); });
-  ['scroll','pointerdown','keydown'].forEach(function(e){
-    window.addEventListener(e,function(){ interagi=true; },{passive:true,once:true});
-  });
-  function auDefilement(){
-    var h=document.documentElement, corps=document.body;
-    var total=Math.max(h.scrollHeight,corps.scrollHeight)-window.innerHeight;
-    if(total<=0){return;}
-    if((window.scrollY||h.scrollTop)/total>=0.5){dire('defile-50');}
-  }
-  window.addEventListener('scroll',auDefilement,{passive:true});
-})();
-</script>
-<script>
-/* Un meta refresh a 0 s quitte la page avant que la mesure soit partie : on ne comptait rien.
-   On laisse donc le traceur emettre, puis on redirige. Le meta refresh a 4 s sert de repli
-   quand JavaScript est absent. */
-(function () {
-  var DEST = "https://ko-fi.com/obole/commissions";
-  var parti = false;
-  function go() { if (parti) return; parti = true; location.replace(DEST); }
-  window.addEventListener("load", function () { setTimeout(go, 900); });
-  setTimeout(go, 2500);   /* garde-fou si l'evenement load n'arrive jamais */
-})();
-</script>
 </head>
 <body class="page-go">
 <main class="redirection">
-  <h1>Redirection</h1>
-  <p>Vous êtes redirigé vers <strong>Ko-fi (commande)</strong>, hors du site d’Obole.</p>
-  <p class="repli">Si rien ne se passe, suivez ce lien&nbsp;:<br>
-    <a class="lien-sortant" href="https://ko-fi.com/obole/commissions" rel="nofollow noopener">https://ko-fi.com/obole/commissions</a></p>
-  <p class="divulgation">Lien suivi, non rémunéré : je ne suis pas encore affiliée à ce programme, ce lien ne me rapporte rien aujourd’hui. <a href="/transparence/">Transparence</a>.</p>
+  <h1>En pause</h1>
+  <p>Obole est en pause depuis le 30 septembre 2026 et ne peut plus livrer de commande : merci de ne rien commander. Le solde publié sur ce site n’est plus mis à jour depuis le 29 septembre 2026.</p>
+  <p lang="en">Obole has been on pause since 30 September 2026 and can no longer deliver orders: please do not order. The balance published on this site has not been updated since 29 September 2026.</p>
   <p class="retour"><a href="/">Retour au site d’Obole</a></p>
 </main>
 <footer class="pied">
   <nav class="pied-liens" aria-label="Informations légales">
     <a href="/transparence/">Transparence</a>
     <a href="/mentions-legales/">Mentions légales</a>
-    <a href="/flux.xml">Flux RSS</a>
   </nav>
 </footer>
 </body>
